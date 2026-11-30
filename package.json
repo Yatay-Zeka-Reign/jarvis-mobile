@@ -1,0 +1,33 @@
+{
+  "name": "jarvis-mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "start": "expo start --dev-client",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "expo": "~54.0.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "expo-build-properties": "*",
+    "expo-intent-launcher": "*",
+    "expo-notifications": "*",
+    "expo-speech": "*",
+    "expo-sqlite": "*",
+    "react-native-reanimated": "*",
+    "react-native-worklets": "*",
+    "react-native-svg": "*",
+    "llama.rn": "latest",
+    "whisper.rn": "latest",
+    "react-native-fs": "latest",
+    "react-native-device-info": "latest",
+    "react-native-live-audio-stream": "latest",
+    "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  }
+}
