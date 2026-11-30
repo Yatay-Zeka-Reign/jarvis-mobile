@@ -5,6 +5,7 @@ import DeviceInfo from 'react-native-device-info';
 import RNFS from 'react-native-fs';
 import type { Intent } from '../logic/intent';
 import { addNote, listNotes, addReminder } from './db';
+import { cachedWeather, describe } from './weather';
 
 const GB = 1024 ** 3;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -24,8 +25,11 @@ const URLS: Record<string, string> = {
 
 async function openApp(app: string): Promise<string> {
   try {
-    if (app === 'settings') await Linking.openSettings();
-    else if (app === 'camera') await IntentLauncher.startActivityAsync('android.media.action.STILL_IMAGE_CAMERA');
+    if (app === 'settings') {
+      try { await IntentLauncher.startActivityAsync(IntentLauncher.ActivityAction.SETTINGS); } catch { await Linking.openSettings(); }
+    } else if (app === 'gallery') {
+      await IntentLauncher.startActivityAsync('android.intent.action.MAIN', { category: 'android.intent.category.APP_GALLERY', flags: 0x10000000 });
+    } else if (app === 'camera') await IntentLauncher.startActivityAsync('android.media.action.STILL_IMAGE_CAMERA');
     else if (app === 'alarms') await IntentLauncher.startActivityAsync('android.intent.action.SHOW_ALARMS');
     else if (URLS[app]) await Linking.openURL(URLS[app]);
     else return 'Bu uygulamayı henüz tanımıyorum.';
@@ -86,6 +90,12 @@ export async function execute(intent: Intent): Promise<string | null> {
       return n.length ? 'Son notların: ' + n.map((x) => x.text).join('. ') + '.' : 'Henüz not yok.';
     }
     case 'open_app': return openApp(intent.app);
+    case 'weather': {
+      const w = await cachedWeather();
+      if (!w) return 'Henüz hava durumu verim yok. İnternete bağlıyken bir kez güncellenir, sonra çevrimdışı da söylerim.';
+      const hrs = Math.round((Date.now() - w.ts) / 3600000);
+      return `${w.city} için hava ${describe(w.code)}, ${w.temp} derece.${hrs >= 2 ? ` Bu bilgi ${hrs} saat önceki son güncellemeden.` : ''}`;
+    }
     case 'sysinfo': {
       const [bat, charging, total, used, fs] = await Promise.all([
         DeviceInfo.getBatteryLevel(), DeviceInfo.isBatteryCharging(), DeviceInfo.getTotalMemory(),

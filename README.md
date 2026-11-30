@@ -28,10 +28,16 @@ Bitince **Releases** sayfasından `app-release.apk` dosyasını telefona indir v
 - Sonrası tamamen çevrimdışı çalışır.
 - Türkçe sesli yanıt için: Ayarlar → Metin okuma → Türkçe ses verisini indir.
 
+## Arayüz (v1.1)
+Mavi HUD teması: ortada dönen küre + yörünge halkası + ses seviyesine tepki veren halkalar, üstte hava durumu ve saat/tarih kartları,
+altta holografik platform üstünde mikrofon, klavye ve ses düğmeleri, 4 kısayol (Galeri, Kamera, Ayarlar, Sistem).
+**Sistem** düğmesi: CPU/RAM/DEPO/PİL göstergeleri, model bilgisi, görevler ve işlem kayıtları.
+Hava durumu Open-Meteo'dan (ücretsiz, anahtarsız) internet varken güncellenir, sonra önbellekten çevrimdışı gösterilir. Diğer her şey internetsiz çalışır.
+
 ## Komut örnekleri
 "Saat 7'ye alarm kur" · "10 dakika sonra alarm kur" · "5 dakikalık zamanlayıcı" ·
 "Yarın saat 9'da annemi aramayı hatırlat" · "Not al: süt ve ekmek" · "Notlarımı göster" ·
-"YouTube'u aç" · "Pil kaç" · "Sistem durumu" — kalan her şey Qwen'e gider.
+"YouTube'u aç" · "Galeriyi aç" · "Hava durumu nasıl" · "Pil kaç" · "Sistem durumu" — kalan her şey Qwen'e gider.
 
 ## Model seçimi (src/logic/modelSelect.ts)
 | Cihazın bildirdiği RAM | Model |

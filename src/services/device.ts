@@ -27,15 +27,16 @@ export async function getProfile(): Promise<DeviceProfile> {
   };
 }
 
-export interface LiveStats { ram: number; storage: number; battery: number; freeGB: number; totalGB: number }
+export interface LiveStats { ram: number; storage: number; battery: number; charging: boolean; freeGB: number; totalGB: number }
 export async function getLiveStats(): Promise<LiveStats> {
-  const [total, used, fs, bat] = await Promise.all([
-    DeviceInfo.getTotalMemory(), DeviceInfo.getUsedMemory(), RNFS.getFSInfo(), DeviceInfo.getBatteryLevel(),
+  const [total, used, fs, bat, charging] = await Promise.all([
+    DeviceInfo.getTotalMemory(), DeviceInfo.getUsedMemory(), RNFS.getFSInfo(), DeviceInfo.getBatteryLevel(), DeviceInfo.isBatteryCharging(),
   ]);
   return {
     ram: Math.min(1, used / total),
     storage: 1 - fs.freeSpace / fs.totalSpace,
     battery: Math.max(0, bat),
+    charging,
     freeGB: fs.freeSpace / GB,
     totalGB: fs.totalSpace / GB,
   };

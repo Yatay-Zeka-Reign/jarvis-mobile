@@ -57,3 +57,11 @@ test('sohbet', () => {
   assert.deepEqual(parseIntent('Bana Osmanlı tarihini kısaca anlat', now), { type: 'chat' });
   assert.deepEqual(parseIntent('merhaba nasılsın', now), { type: 'chat' });
 });
+
+test('hava durumu', () => {
+  assert.deepEqual(parseIntent('hava durumu nasıl', now), { type: 'weather' });
+  assert.deepEqual(parseIntent('bugün hava kaç derece', now), { type: 'weather' });
+  assert.deepEqual(parseIntent('yağmur yağacak mı', now), { type: 'weather' });
+  assert.deepEqual(parseIntent('hava neden mavi', now), { type: 'chat' });
+  assert.deepEqual(parseIntent('galeriyi aç', now), { type: 'open_app', app: 'gallery' });
+});

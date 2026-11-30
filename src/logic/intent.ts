@@ -6,6 +6,7 @@ export type Intent =
   | { type: 'note_list' }
   | { type: 'open_app'; app: string }
   | { type: 'sysinfo'; what: 'battery' | 'ram' | 'storage' | 'all' | 'time' }
+  | { type: 'weather' }
   | { type: 'chat' };
 
 const MAP: Record<string, string> = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
@@ -95,7 +96,7 @@ const APPS: [RegExp, string][] = [
   [/whatsapp/, 'whatsapp'], [/youtube/, 'youtube'], [/spotify/, 'spotify'], [/instagram/, 'instagram'],
   [/telegram/, 'telegram'], [/ayarlar|\bayar\b/, 'settings'], [/kamera/, 'camera'],
   [/harita|\bmaps\b|yol tarifi/, 'maps'], [/tarayici|chrome|internet/, 'browser'],
-  [/rehber|kisiler/, 'contacts'], [/telefon|arama ekran/, 'dialer'], [/alarmlar/, 'alarms'],
+  [/rehber|kisiler/, 'contacts'], [/telefon|arama ekran/, 'dialer'], [/alarmlar/, 'alarms'], [/galeri|fotograflar/, 'gallery'],
 ];
 
 const TIME_RES = [
@@ -157,6 +158,7 @@ export function parseIntent(text: string, now: Date = new Date()): Intent {
     for (const [re, app] of APPS) if (re.test(a)) return { type: 'open_app', app };
   }
 
+  if (/hava durumu|\bhava\b.*\b(kac derece|nasil|sicak|soguk|yagmurlu|acik)\b|\bkac derece\b|yagmur yagacak mi/.test(a)) return { type: 'weather' };
   if (/\b(pil|batarya|sarj)/.test(a)) return { type: 'sysinfo', what: 'battery' };
   if (/\b(ram|bellek)\b/.test(a)) return { type: 'sysinfo', what: 'ram' };
   if (/depolama|bos yer|\bdisk\b/.test(a)) return { type: 'sysinfo', what: 'storage' };

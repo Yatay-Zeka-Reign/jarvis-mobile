@@ -1,5 +1,8 @@
 export const C = {
-  bg: '#030B16', panel: 'rgba(4,22,40,0.72)', line: 'rgba(25,227,255,0.35)',
-  cyan: '#19E3FF', cyanDim: '#0B6E82', orange: '#FF9F1C', red: '#FF3B4E', green: '#2EFF9A',
-  text: '#D8F6FF', sub: '#6FA3B5',
+  bg: '#01050D', panel: 'rgba(6,18,44,0.72)', line: 'rgba(59,155,255,0.45)',
+  cyan: '#3B9BFF',      // ana mavi (eski ad korunuyor)
+  ice: '#BEE0FF', cyanDim: '#123C7A', aqua: '#38E0FF',
+  orange: '#FFB020', red: '#FF4D5E', green: '#37E6A0',
+  text: '#D6E8FF', sub: '#6C8FBF', mono: 'monospace' as const,
 };
+export const glow = (color: string, r = 10) => ({ textShadowColor: color, textShadowRadius: r, textShadowOffset: { width: 0, height: 0 } });

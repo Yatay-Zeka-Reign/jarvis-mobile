@@ -24,7 +24,9 @@
     "react-native-fs": "latest",
     "react-native-device-info": "latest",
     "react-native-live-audio-stream": "latest",
-    "buffer": "^6.0.3"
+    "buffer": "^6.0.3",
+    "expo-location": "*",
+    "react-native-safe-area-context": "*"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
